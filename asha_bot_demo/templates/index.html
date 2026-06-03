@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>ASHA Bot Demo</title>
+<style>
+body{font-family:Arial;margin:40px}
+#chat{border:1px solid #ccc;height:350px;overflow:auto;padding:10px}
+.user{font-weight:bold}
+.bot{color:green}
+</style>
+</head>
+<body>
+<h2>ASHA BotSakhi Demo</h2>
+<div id="chat"></div><br>
+<input id="msg" style="width:70%">
+<button onclick="sendMsg()">Send</button>
+
+<script>
+async function sendMsg(){
+ let m=document.getElementById("msg").value;
+ document.getElementById("chat").innerHTML += "<p class='user'>You: "+m+"</p>";
+ let r=await fetch('/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message:m})
+ });
+ let d=await r.json();
+ document.getElementById("chat").innerHTML += "<p class='bot'>Bot: "+d.response+"</p>";
+ document.getElementById("msg").value="";
+}
+</script>
+</body>
+</html>
